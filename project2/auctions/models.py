@@ -10,8 +10,17 @@ class User(AbstractUser):
 Models: Your application should have at least three models in addition to the User model: one for auction listings, one for bids, and one for comments made on auction listings. It’s up to you to decide what fields each model should have, and what the types of those fields should be. You may have additional models if you would like.
 """
 
+class Category(models.Model):
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(unique=True)
+
 class Listing(models.Model):
     title = models.CharField(max_length=64)
     description = models.TextField()
     starting_bid = models.IntegerField()
     image_url = models.URLField(max_length=500, blank=True)
+    category = models.ForeignKey(
+        Category,
+        related_name='listings',
+        on_delete=models.PROTECT
+    )
