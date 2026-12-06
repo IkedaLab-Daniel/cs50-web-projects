@@ -13,3 +13,5 @@ Models: Your application should have at least three models in addition to the Us
 class Listing(models.Model):
     title = models.CharField(max_length=64)
     description = models.TextField()
+    starting_bid = models.IntegerField()
+    image_url = models.URLField(max_length=500, blank=True)
