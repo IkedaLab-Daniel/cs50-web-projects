@@ -6,14 +6,12 @@ from django.urls import reverse
 
 from .models import User
 
-
 def index(request):
     return render(request, "auctions/index.html")
 
 
 def login_view(request):
     if request.method == "POST":
-
         # Attempt to sign user in
         username = request.POST["username"]
         password = request.POST["password"]
