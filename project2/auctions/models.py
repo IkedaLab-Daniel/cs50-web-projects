@@ -14,6 +14,8 @@ class Category(models.Model):
     name = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
 
+
+
 class Listing(models.Model):
     title = models.CharField(max_length=64)
     description = models.TextField()
@@ -24,3 +26,9 @@ class Listing(models.Model):
         related_name='listings',
         on_delete=models.PROTECT
     )
+    owner = models.ForeignKey(
+        User,
+        related_name='listings',
+        on_delete=models.CASCADE
+    )
+    
