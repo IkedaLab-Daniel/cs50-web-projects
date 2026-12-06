@@ -14,7 +14,8 @@ class Category(models.Model):
     name = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
 
-
+    def __str__(self):
+        return self.name
 
 class Listing(models.Model):
     title = models.CharField(max_length=64)
@@ -31,4 +32,6 @@ class Listing(models.Model):
         related_name='listings',
         on_delete=models.CASCADE
     )
-    
+
+    def __str__(self):
+        return f"{self.title}  ----  {self.owner}"
