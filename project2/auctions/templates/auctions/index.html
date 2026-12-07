@@ -2,6 +2,29 @@
 
 {% block body %}
     <h2>Active Listings</h2>
+    <div style="display: flex; gap: 20px;">
+        {% for listing in listings %}
+            <div style="background-color: rgb(244, 244, 244); padding: 20px; border: 2px solid rgb(187, 187, 187); border-radius: 12px;">
+                <h4>#{{listing.id}} - {{ listing.title }}</h4>
+                <span>{{ listing.category }}</span><br/>
+                {% if listing.image_url %}
+                        <img src="{{ listing.image_url }}" alt="{{ listing.title }}" width="100px"><br/>
+                {% else %}
+                        <!-- PLACEHOLDER IMAGE   -->
+                        <img src="https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png" alt="{{ listing.title }}" width="100px"><br/>
+                {% endif %}
+                <ul>   
+                    <li>By: {{ listing.owner }}</li>
+                    <li>Description: {{ listing.description }}</li>
+                    <li>Starting Bid: {{ listing.starting_bid }}</li>
+                </ul>
 
-    TODO
+                <a href="{% url 'listing' listing.id %}">View</a>
+            </div>
+            
+        {% empty %}
+            <p>No listings yet</p>
+        {% endfor %}
+    </div>
+    
 {% endblock %}

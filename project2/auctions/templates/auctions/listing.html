@@ -1,0 +1,23 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+
+<a href="{% url 'index' %}"><h3>< Back</h2></a>
+
+<div style="padding: 20px;">
+    <h4>#{{listing.id}} - {{ listing.title }}</h4>
+    <span>{{ listing.category }}</span><br/>
+    {% if listing.image_url %}
+            <img src="{{ listing.image_url }}" alt="{{ listing.title }}" width="100px"><br/>
+    {% else %}
+            <!-- PLACEHOLDER IMAGE   -->
+            <img src="https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png" alt="{{ listing.title }}" width="100px"><br/>
+    {% endif %}
+    <ul>   
+        <li>By: {{ listing.owner }}</li>
+        <li>Description: {{ listing.description }}</li>
+        <li>Starting Bid: {{ listing.starting_bid }}</li>
+    </ul>
+</div>
+
+{% endblock %}
