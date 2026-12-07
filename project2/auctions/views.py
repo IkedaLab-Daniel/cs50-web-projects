@@ -4,7 +4,7 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 
-from .models import User, Listing
+from .models import User, Listing, Category
 
 def index(request):
     listings = Listing.objects.all()
@@ -74,18 +74,25 @@ def create(request):
         title = request.POST.get("title")
         description = request.POST.get("description")
         starting_bid = request.POST.get("starting_bid")
+        current_bid = request.POST.get("starting_bid")
         image_url = request.POST.get("image_url")
+        category = Category.objects.get(pk=request.POST.get("category"))
         user = request.user
 
         Listing.objects.create(
             title=title,
             description=description,
             starting_bid=starting_bid,
+            current_bid = current_bid,
             image_url = image_url,
+            category=category,
             owner = user
         )
 
         return HttpResponseRedirect(reverse("index"))
 
     else:
-        return render(request, "auctions/create.html")
+        categories = Category.objects.all()
+        return render(request, "auctions/create.html", {
+            "categories": categories
+        })

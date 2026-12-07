@@ -20,7 +20,8 @@ class Category(models.Model):
 class Listing(models.Model):
     title = models.CharField(max_length=64)
     description = models.TextField()
-    starting_bid = models.IntegerField()
+    starting_bid = models.DecimalField()
+    current_bid = models.DecimalField()
     image_url = models.URLField(max_length=500, blank=True)
     category = models.ForeignKey(
         Category,
