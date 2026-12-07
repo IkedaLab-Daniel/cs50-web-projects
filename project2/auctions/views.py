@@ -68,3 +68,6 @@ def listing(request, listing):
     return render(request, "auctions/listing.html", {
         "listing": listing_found
     })
+
+def create(request):
+    return render(request, "auctions/create.html")
