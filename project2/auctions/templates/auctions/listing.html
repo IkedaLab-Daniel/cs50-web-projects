@@ -20,6 +20,11 @@
         <li>Posted at: {{ listing.created_at }}</li>
     </ul>
     <p style="font-weight: bold; font-size: 2rem;">${{ listing.current_bid }}</p>
+    <form action="{% url 'wishlist'%}" method="POST">
+        {% csrf_token %}
+        <input type="text" name="listing" value="{{ listing.id }}" hidden>
+        <input type="submit" value="Add to Wishlist">
+    </form>
 </div>
 
 {% endblock %}

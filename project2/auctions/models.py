@@ -37,3 +37,18 @@ class Listing(models.Model):
 
     def __str__(self):
         return f"{self.title}  ----  {self.owner}"
+
+class Wishlist(models.Model):
+    owner = models.ForeignKey(
+        User,
+        related_name='wishlists',
+        on_delete=models.CASCADE   
+    )
+    listing = models.ForeignKey(
+        Listing,
+        related_name='wishlist',
+        on_delete=models.CASCADE
+    )
+
+    def __str__(self):
+        return f"Item: {self.listing} - in wishlist of user {self.user}"

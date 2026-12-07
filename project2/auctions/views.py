@@ -4,7 +4,7 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 
-from .models import User, Listing, Category
+from .models import User, Listing, Category, Wishlist
 
 def index(request):
     listings = Listing.objects.all()
@@ -96,3 +96,15 @@ def create(request):
         return render(request, "auctions/create.html", {
             "categories": categories
         })
+
+def wishlist(request):
+    if request.method == "POST":
+        listing = Listing.objects.get(pk=request.POST.get("listing"))
+        user = request.user
+
+        Wishlist.objects.create(
+            listing = listing,
+            owner=user
+        )
+
+        return HttpResponseRedirect(reverse("index"))
