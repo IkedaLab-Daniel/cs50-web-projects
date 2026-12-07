@@ -70,4 +70,22 @@ def listing(request, listing):
     })
 
 def create(request):
-    return render(request, "auctions/create.html")
+    if request.method == "POST":
+        title = request.POST.get("title")
+        description = request.POST.get("description")
+        starting_bid = request.POST.get("starting_bid")
+        image_url = request.POST.get("image_url")
+        user = request.user
+
+        Listing.objects.create(
+            title=title,
+            description=description,
+            starting_bid=starting_bid,
+            image_url = image_url,
+            owner = user
+        )
+
+        return HttpResponseRedirect(reverse("index"))
+
+    else:
+        return render(request, "auctions/create.html")
