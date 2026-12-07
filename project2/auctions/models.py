@@ -33,6 +33,7 @@ class Listing(models.Model):
         related_name='listings',
         on_delete=models.CASCADE
     )
+    created_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.title}  ----  {self.owner}"
