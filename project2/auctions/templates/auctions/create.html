@@ -5,13 +5,17 @@
 <form action="{% url 'create' %}" method="post">
     {% csrf_token %}
     <label for="title">Title</label>
-    <input type="text" name="title">
+    <input type="text" name="title" placeholder="Title">
+
     <label for="description">Description</label>
-    <textarea name="textarea" id=""></textarea>
+    <textarea name="textarea" placeholder="Description"></textarea>
+
     <label for="starting_bid">Starting Big</label>
-    <input type="number" name="starting_bid">
+    <input type="number" name="starting_bid" placeholder="eg. 1000">
+
     <label for="image_url">Image URL</label>
-    <input type="text" name="image_url">
+    <input type="text" name="image_url" placeholder="https:// ..."><br/>
+
     <input type="submit">
 </form>
 {% endblock %}
