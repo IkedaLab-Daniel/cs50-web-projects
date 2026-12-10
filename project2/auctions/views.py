@@ -8,8 +8,15 @@ from .models import User, Listing, Category, Wishlist
 
 def index(request):
     listings = Listing.objects.all()
+
+    wishlist_count = 0
+    if request.user.is_authenticated:
+        wishlists = Wishlist.objects.filter(owner=request.user)
+        wishlist_count = len(wishlists)
+
     return render(request, "auctions/index.html", {
-        'listings': listings
+        'listings': listings,
+        'wishlist_count': wishlist_count
     })
 
 

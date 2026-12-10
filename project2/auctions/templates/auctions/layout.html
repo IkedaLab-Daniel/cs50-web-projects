@@ -13,6 +13,12 @@
                 gap: 5px;
                 padding: 4px;
             }
+            .wishlist-count {
+                background-color: rgb(122, 122, 122);
+                color: white;
+                padding: 2px 4px;
+                font-size: 0.8rem;
+            }
         </style>
     </head>
     <body>
@@ -33,7 +39,7 @@
                     <a class="nav-link" href="{% url 'create'%}">Create Listing</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'wishlist'%}">Wishlist</a>
+                    <a class="nav-link" href="{% url 'wishlist'%}">Wishlist <span class="wishlist-count">{{ wishlist_count }}</span></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'logout' %}">Log Out</a>
