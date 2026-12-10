@@ -51,4 +51,4 @@ class Wishlist(models.Model):
     )
 
     def __str__(self):
-        return f"Item: {self.listing} - in wishlist of user {self.user}"
+        return f"Item: {self.listing} - in wishlist of user {self.owner}"

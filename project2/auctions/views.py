@@ -108,3 +108,9 @@ def wishlist(request):
         )
 
         return HttpResponseRedirect(reverse("index"))
+    if request.method == "GET":
+        wishlists = Wishlist.objects.filter(owner=request.user)
+
+        return render(request, "auctions/wishlists.html", {
+            "wishlists": wishlists
+        })

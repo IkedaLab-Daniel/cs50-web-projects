@@ -1,0 +1,14 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<h1>Your wishlists</h1>
+
+{% for wishlist in wishlists %}
+<li>
+    {{ wishlist.listing }}
+</li>
+{% empty%}
+<li>No wishlist yet</li>
+{% endfor %}
+
+{% endblock %}
