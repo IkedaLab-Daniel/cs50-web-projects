@@ -8,15 +8,9 @@ from .models import User, Listing, Category, Wishlist
 
 def index(request):
     listings = Listing.objects.all()
-
-    wishlist_count = 0
-    if request.user.is_authenticated:
-        wishlists = Wishlist.objects.filter(owner=request.user)
-        wishlist_count = len(wishlists)
-
     return render(request, "auctions/index.html", {
         'listings': listings,
-        'wishlist_count': wishlist_count
+        'wishlist_count': get_user_wishlist_count(request)
     })
 
 
@@ -36,6 +30,7 @@ def login_view(request):
                 "message": "Invalid username and/or password."
             })
     else:
+        
         return render(request, "auctions/login.html")
 
 
@@ -72,8 +67,10 @@ def register(request):
 
 def listing(request, listing):
     listing_found = Listing.objects.get(id=listing)
+
     return render(request, "auctions/listing.html", {
-        "listing": listing_found
+        "listing": listing_found,
+        'wishlist_count': get_user_wishlist_count(request)
     })
 
 def create(request):
@@ -101,7 +98,8 @@ def create(request):
     else:
         categories = Category.objects.all()
         return render(request, "auctions/create.html", {
-            "categories": categories
+            "categories": categories,
+            'wishlist_count': get_user_wishlist_count(request)
         })
 
 def wishlist(request):
@@ -119,5 +117,15 @@ def wishlist(request):
         wishlists = Wishlist.objects.filter(owner=request.user)
 
         return render(request, "auctions/wishlists.html", {
-            "wishlists": wishlists
+            "wishlists": wishlists,
+            'wishlist_count': get_user_wishlist_count(request)
         })
+
+# Reusable - get current user wishlist len
+def get_user_wishlist_count(request):
+    wishlist_count = 0
+    if request.user.is_authenticated:
+        wishlists = Wishlist.objects.filter(owner=request.user)
+        wishlist_count = len(wishlists)
+
+    return wishlist_count
