@@ -55,10 +55,15 @@ class Wishlist(models.Model):
 class Bid(models.Model):
     owner = models.ForeignKey(
         User,
+        on_delete=models.CASCADE
     )
 
     listing = models.ForeignKey(
-        Listing
+        Listing,
+        on_delete=models.CASCADE
     )
 
     bid = models.DecimalField(decimal_places=2, max_digits=10)
+
+    def __str__(self):
+        return f"{self.bid} by {self.owner} for listing: {self.listing}"
