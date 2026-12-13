@@ -51,3 +51,14 @@ class Wishlist(models.Model):
 
     def __str__(self):
         return f"Item: {self.listing} - in wishlist of user {self.owner}"
+
+class Bid(models.Model):
+    owner = models.ForeignKey(
+        User,
+    )
+
+    listing = models.ForeignKey(
+        Listing
+    )
+
+    bid = models.DecimalField(decimal_places=2, max_digits=10)
