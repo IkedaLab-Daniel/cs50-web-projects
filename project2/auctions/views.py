@@ -67,10 +67,12 @@ def register(request):
 
 def listing(request, listing):
     listing_found = Listing.objects.get(id=listing)
+    wishlist = Wishlist.objects.filter(listing=listing, owner=request.user)
 
     return render(request, "auctions/listing.html", {
         "listing": listing_found,
-        'wishlist_count': get_user_wishlist_count(request)
+        'wishlist_count': get_user_wishlist_count(request),
+        "wishlist": wishlist
     })
 
 def create(request):
@@ -122,7 +124,7 @@ def wishlist(request):
 
         return render(request, "auctions/wishlists.html", {
             "wishlists": wishlists,
-            'wishlist_count': get_user_wishlist_count(request)
+            'wishlist_count': get_user_wishlist_count(request),
         })
 
 # Reusable - get current user wishlist len

@@ -23,7 +23,11 @@
     <form action="{% url 'wishlist'%}" method="POST">
         {% csrf_token %}
         <input type="text" name="listing" value="{{ listing.id }}" hidden>
-        <input type="submit" value="Add to Wishlist">
+        {% if wishlist %}
+            <input type="submit" value="Remove from Wishlist">
+        {% else %}
+            <input type="submit" value="Add to Wishlist">
+        {% endif %}
     </form>
 </div>
 
