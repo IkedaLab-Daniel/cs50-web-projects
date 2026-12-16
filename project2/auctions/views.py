@@ -106,11 +106,15 @@ def wishlist(request):
     if request.method == "POST":
         listing = Listing.objects.get(pk=request.POST.get("listing"))
         user = request.user
+        wishlist = Wishlist.objects.filter(listing=listing, owner=user)
 
-        Wishlist.objects.create(
-            listing = listing,
-            owner=user
-        )
+        if wishlist:
+            wishlist.delete()
+        else:
+            Wishlist.objects.create(
+                listing = listing,
+                owner=user
+            )   
 
         return HttpResponseRedirect(reverse("index"))
     if request.method == "GET":
