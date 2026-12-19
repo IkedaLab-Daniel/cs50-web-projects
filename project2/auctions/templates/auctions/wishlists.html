@@ -3,10 +3,14 @@
 {% block body %}
 <h1>Your wishlists</h1>
 
-{% for wishlist in wishlists %}
-<li>
-    {{ wishlist.listing }}
-</li>
+<div style="display: flex; gap: 20px;">
+    {% for wishlist in wishlists %}
+    <!-- wishlist.listing -->
+    <div style="background-color: rgb(244, 244, 244); padding: 20px; border: 2px solid rgb(187 187 187); border-radius: 12px;">
+        <h4>#{{wishlist.listing.id}} - {{wishlist.listing.title}}</h4>
+    </div>
+</div>
+
 {% empty%}
 <li>No wishlist yet</li>
 {% endfor %}
