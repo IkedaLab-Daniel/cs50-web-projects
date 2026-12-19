@@ -135,3 +135,8 @@ def get_user_wishlist_count(request):
         wishlist_count = len(wishlists)
 
     return wishlist_count
+
+# Categories view here
+def categories(request):
+    categories = Category.objects.all()
+    return render(request, "auctions/categories.html")
