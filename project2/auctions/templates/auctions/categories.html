@@ -1,3 +1,5 @@
+{% extends "auctions/layout.html" %}
+{% block body %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,10 +11,11 @@
     <h2>Categories</h2>
     <ul>
         {% for category in categories %}
-            <li>{{ category.slug }}</li>
+            <li>{{ category.name }}</li>
         {% empty %}
             <li>Admin hasn't set any category yet :( </li>
         {% endfor %}
     </ul>
 </body>
 </html>
+{% endblock %}

@@ -142,3 +142,9 @@ def categories(request):
     return render(request, "auctions/categories.html", {
         "categories": categories,
     })
+
+def category_view(request, category_id):
+    listings = Listing.objects.filter(category = category_id)
+    return render(request, "auctions/category_view.html", {
+        "listings": listings,
+    })
