@@ -6,6 +6,13 @@
     <title>Categories</title>
 </head>
 <body>
-    <h1>Hello</h1>
+    <h2>Categories</h2>
+    <ul>
+        {% for category in categories %}
+            <li>{{ category.slug }}</li>
+        {% empty %}
+            <li>Admin hasn't set any category yet :( </li>
+        {% endfor %}
+    </ul>
 </body>
 </html>
