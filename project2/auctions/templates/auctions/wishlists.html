@@ -1,18 +1,33 @@
 {% extends "auctions/layout.html" %}
 
 {% block body %}
-<h1>Your wishlists</h1>
+<h2>Your wishlists</h1>
 
 <div style="display: flex; gap: 20px;">
     {% for wishlist in wishlists %}
     <!-- wishlist.listing -->
     <div style="background-color: rgb(244, 244, 244); padding: 20px; border: 2px solid rgb(187 187 187); border-radius: 12px;">
         <h4>#{{wishlist.listing.id}} - {{wishlist.listing.title}}</h4>
-    </div>
-</div>
+        <span>{{ wishlist.listing.category }}</span><br/>
+        {% if wishlist.listing.image_url %}
+            <img src="{{ wishlist.listing.image_url }}" alt="{{ wishlist.listing.title }}" width="100px"><br/>
+        {% else %}
+            <!-- PLACEHOLDER IMAGE   -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCFpNMYcP9QIDKgoxZxrFlUKMr7pb_zecgXqE-U0mTDWpgaN7DbcpK1YjE&s=10" alt="{{ wishlist.listing.title }}" width="100px"><br/>
+        {% endif %}
+        <ul>   
+            <li>By: {{ wishlist.listing.owner }}</li>
+            <li>Description: {{ wishlist.listing.description }}</li>
+            <li>Current Bid: {{ wishlist.listing.current_bid }}</li>
+        </ul>
 
-{% empty%}
-<li>No wishlist yet</li>
-{% endfor %}
+        <a href="{% url 'listing' wishlist.listing.id %}">View</a>
+    </div>
+
+
+    {% empty%}
+        <li>No wishlist yet</li>
+    {% endfor %}
+</div>
 
 {% endblock %}
