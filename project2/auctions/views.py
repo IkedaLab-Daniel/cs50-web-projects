@@ -145,6 +145,10 @@ def categories(request):
 
 def category_view(request, category_id):
     listings = Listing.objects.filter(category = category_id)
+    category = Category.objects.get(pk=category_id)
+
     return render(request, "auctions/category_view.html", {
         "listings": listings,
+        'wishlist_count': get_user_wishlist_count(request),
+        "category": category
     })

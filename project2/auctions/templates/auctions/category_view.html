@@ -1,15 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Category Listings</title>
-</head>
+{% extends "auctions/layout.html" %}
+{% block body %}
 <body>
-    {% for listing in listings%}
-        {{ listing.id }}
-    {% empty %}
-        <p>No listing in this category yet</p>
-    {% endfor %}
+    <h2>{{ category }}</h2>
+    <div style="display: flex; gap: 20px;">
+        {% for listing in listings %}
+            <div style="background-color: rgb(244, 244, 244); padding: 20px; border: 2px solid rgb(187, 187, 187); border-radius: 12px;">
+                <h4>#{{listing.id}} - {{ listing.title }}</h4>
+                <span>{{ listing.category }}</span><br/>
+                {% if listing.image_url %}
+                        <img src="{{ listing.image_url }}" alt="{{ listing.title }}" width="100px"><br/>
+                {% else %}
+                        <!-- PLACEHOLDER IMAGE   -->
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCFpNMYcP9QIDKgoxZxrFlUKMr7pb_zecgXqE-U0mTDWpgaN7DbcpK1YjE&s=10" alt="{{ listing.title }}" width="100px"><br/>
+                {% endif %}
+                <ul>   
+                    <li>By: {{ listing.owner }}</li>
+                    <li>Description: {{ listing.description }}</li>
+                    <li>Current Bid: {{ listing.current_bid }}</li>
+                </ul>
+
+                <a href="{% url 'listing' listing.id %}">View</a>
+            </div>
+            
+        {% empty %}
+            <p>No listings in this category yet</p>
+        {% endfor %}
+    </div>
 </body>
 </html>
+
+{% endblock %}
