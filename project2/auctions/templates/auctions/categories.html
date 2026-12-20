@@ -11,7 +11,9 @@
     <h2>Categories</h2>
     <ul>
         {% for category in categories %}
-            <li>{{ category.name }}</li>
+            <a href="{% url 'category_view' category.id %}">
+                <li>{{ category.name }}</li>
+            </a>
         {% empty %}
             <li>Admin hasn't set any category yet :( </li>
         {% endfor %}

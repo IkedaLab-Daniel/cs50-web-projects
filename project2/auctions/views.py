@@ -141,6 +141,7 @@ def categories(request):
     categories = Category.objects.all()
     return render(request, "auctions/categories.html", {
         "categories": categories,
+        'wishlist_count': get_user_wishlist_count(request),
     })
 
 def category_view(request, category_id):

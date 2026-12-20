@@ -1,6 +1,7 @@
 {% extends "auctions/layout.html" %}
 {% block body %}
 <body>
+    <a href="{% url 'categories' %}"> Back </a>
     <h2>{{ category }}</h2>
     <div style="display: flex; gap: 20px;">
         {% for listing in listings %}
